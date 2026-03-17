@@ -1,0 +1,226 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maison Julienne</title>
+  <link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="description" content="Maison Julienne — Fine Jewellery & Engagement Rings. Private commissions by appointment.">
+
+</head>
+<script>
+  const form = document.getElementById('appointmentForm');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        // Redirect to your own page (no Formspree branding)
+        window.location.href = 'thankyou.html';
+      } else {
+        alert('Something went wrong submitting the form. Please try again.');
+      }
+    } catch (err) {
+      alert('Network error. Please try again.');
+    }
+  });
+</script>
+<body>
+    <nav class="topnav">
+  <a class="topnav-brand" href="#top">MAISON JULIENNE</a>
+
+  <div class="topnav-links">
+    <a href="maison.html">The Maison</a>
+<a href="collections.html">Collections</a>
+<a href="commission.html">Commission</a>
+<a class="topnav-cta" href="appointment.html">Appointment</a>
+  </div>
+</nav>
+
+  <!-- HERO -->
+<section class="section">
+  <h2>The Maison</h2>
+  <p>Maison Julienne is a private jewellery house dedicated to exceptional engagement rings and fine jewellery—created by commission, refined through discipline, proportion, and craft.</p>
+  <a class="hero-btn" href="maison.html">Discover the Maison</a>
+</section>
+  <header class="hero" id="top">
+    <div class="hero-image"></div>
+
+    <div class="hero-content">
+      <img src="assets/logo.png" class="hero-logo" alt="Maison Julienne logo">
+
+      <div class="hero-rule"></div>
+
+      <p class="hero-sub">FINE JEWELLERY &amp; ENGAGEMENT RINGS</p>
+      <p class="hero-sub">PRIVATE COMMISSIONS — BY APPOINTMENT</p>
+
+      <a class="hero-btn" href="appointment.html">REQUEST A PRIVATE APPOINTMENT</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+  <section class="section" id="maison">
+  <h2>The Maison</h2>
+  <p>
+    Maison Julienne is a private jewellery house dedicated to the creation of
+    exceptional engagement rings and fine jewellery, designed to be kept,
+    remembered, and passed from one generation to the next.
+  </p>
+  <p class="muted">
+    Each piece begins with a private consultation and is crafted through a
+    careful process of design, stone selection, and master craftsmanship.
+  </p>
+</section>
+
+<section class="section section-alt" id="collections">
+  <h2>Signature Collections</h2>
+  <p class="muted">Three signatures — disciplined, timeless, and made by private commission.</p>
+
+  <div class="collections-grid">
+    <div class="card">
+  <img src="assets/collection-01.jpg" alt="Julienne Solitaire">
+  <h3>The Julienne Solitaire</h3>
+  <p>A timeless oval or round solitaire, elevated through proportion and detail.</p>
+</div>
+
+    <div class="card">
+  <img src="assets/collection-02.jpg" alt="Pavé Line">
+  <h3>The Pavé Line</h3>
+  <p>Refined pavé settings designed to enhance brilliance without excess.</p>
+</div>
+
+   <div class="card">
+  <img src="assets/collection-03.jpg" alt="Heirloom Trilogy">
+  <h3>The Heirloom Trilogy</h3>
+  <p>Three-stone compositions symbolising past, present, and future.</p>
+</div>
+</section>
+
+<section class="section" id="process">
+  <h2>The Commission Process</h2>
+  <ul class="steps">
+    <li><span>01</span> Private consultation to understand vision and budget</li>
+    <li><span>02</span> Stone sourcing and design sketches / CAD render</li>
+    <li><span>03</span> Crafting, setting, and hallmarking</li>
+    <li><span>04</span> Presentation in Maison Julienne packaging</li>
+  </ul>
+</section>
+<section class="section" id="portfolio">
+  <h2>Portfolio</h2>
+  <p class="muted">
+    A selection of private commissions — from concept and CAD to final presentation.
+  </p>
+
+  <div class="gallery">
+    <div class="tile">
+      <img class="tile-photo" src="assets/portfolio-01.jpg" alt="Commission 01">
+      <div class="tile-cap">
+        <strong>Commission 01</strong>
+        <span>Oval · Pavé · Platinum</span>
+      </div>
+    </div>
+
+    <div class="tile">
+      <img class="tile-photo" src="assets/portfolio-02.jpg" alt="Commission 02">
+      <div class="tile-cap">
+        <strong>Commission 02</strong>
+        <span>Emerald · Classic · Yellow Gold</span>
+      </div>
+    </div>
+
+    <div class="tile">
+      <img class="tile-photo" src="assets/portfolio-03.jpg" alt="Commission 03">
+      <div class="tile-cap">
+        <strong>Commission 03</strong>
+        <span>Trilogy · Heirloom · Mixed Cut</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-alt" id="appointment">
+  <h2>Private Appointment</h2>
+  <p class="muted">
+    Commissions are limited each month. Complete the private application below and we will respond with next steps.
+  </p>
+
+  <form id="appointmentForm" class="mj-form" action="https://formspree.io/f/xqedzdwp" method="POST">
+    <div class="mj-grid">
+      <label>Full name
+        <input name="name" required>
+      </label>
+
+      <label>Email
+        <input name="email" type="email" required>
+      </label>
+
+      <label>Location
+        <select name="location" required>
+          <option value="">Select…</option>
+          <option>UK</option>
+          <option>Dubai</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>Timeline (proposal date)
+        <input name="timeline" placeholder="e.g. April 2026" required>
+      </label>
+
+      <label>Budget band
+        <select name="budget" required>
+          <option value="">Select…</option>
+          <option>£4k–£6k</option>
+          <option>£6k–£10k</option>
+          <option>£10k–£20k</option>
+          <option>£20k+</option>
+        </select>
+      </label>
+
+      <label>Stone type
+        <select name="stone_type" required>
+          <option value="">Select…</option>
+          <option>Natural</option>
+          <option>Lab-grown</option>
+          <option>Advise me</option>
+        </select>
+      </label>
+    </div>
+
+    <label>Notes
+      <textarea name="notes" rows="5" required></textarea>
+    </label>
+
+    <button class="mj-submit" type="submit">Submit Application</button>
+  </form>
+</section>
+
+  <footer class="footer">
+  <p>© Maison Julienne — Private Jewellery House</p>
+  <p class="footer-links">
+    <a href="#top">Top</a>
+    <span>•</span>
+    <a href="#documentation">Documentation</a>
+    <span>•</span>
+    <a href="#standards">Standards</a>
+  </p>
+</footer>
+
+
+
+
+</body>
+</html>
